@@ -1,9 +1,13 @@
-import Image from "next/image";
+'use client';
+
+import { BoardList } from '@/components/BoardList/BoardList';
 
 export default function Home() {
   return (
-    <div >
-
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <BoardList />
+      </div>
     </div>
   );
 }
