@@ -1,6 +1,14 @@
 'use client';
 
-import { BoardList } from '@/components/BoardList/BoardList';
+import dynamic from 'next/dynamic';
+import React from 'react';
+
+// Dynamically import BoardList with SSR disabled to prevent hydration mismatch
+// (localStorage is not available on server, causing mismatch between server and client render)
+const BoardList = dynamic(
+  () => import('@/components/BoardList/BoardList').then(mod => mod.BoardList),
+  { ssr: false }
+);
 
 export default function Home() {
   return (

@@ -75,41 +75,39 @@ export function BoardList() {
             </div>
 
             {/* Boards grid */}
-            <div suppressHydrationWarning>
-                {boards.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {boards.map((board) => (
-                            <BoardCard
-                                key={board.id}
-                                board={board}
-                                onEdit={handleEditClick}
-                                onDelete={handleDeleteBoard}
-                            />
-                        ))}
+            {boards.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {boards.map((board) => (
+                        <BoardCard
+                            key={board.id}
+                            board={board}
+                            onEdit={handleEditClick}
+                            onDelete={handleDeleteBoard}
+                        />
+                    ))}
+                </div>
+            ) : (
+                <div className="flex flex-col items-center justify-center py-16 text-center">
+                    <div className="text-6xl mb-4">📋</div>
+                    <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">
+                        No boards yet
+                    </h2>
+                    <p className="text-slate-600 dark:text-slate-400 mb-6 max-w-md">
+                        Create your first investigation board to get started. Start with a title and description,
+                        then add notes and connections.
+                    </p>
+                    <div className="flex gap-2">
+                        <Button
+                            variant="primary"
+                            size="lg"
+                            onClick={() => setIsCreateModalOpen(true)}
+                        >
+                            ➕ Create Your First Board
+                        </Button>
+                        <ImportButton onImport={handleImport} />
                     </div>
-                ) : (
-                    <div className="flex flex-col items-center justify-center py-16 text-center">
-                        <div className="text-6xl mb-4">📋</div>
-                        <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">
-                            No boards yet
-                        </h2>
-                        <p className="text-slate-600 dark:text-slate-400 mb-6 max-w-md">
-                            Create your first investigation board to get started. Start with a title and description,
-                            then add notes and connections.
-                        </p>
-                        <div className="flex gap-2">
-                            <Button
-                                variant="primary"
-                                size="lg"
-                                onClick={() => setIsCreateModalOpen(true)}
-                            >
-                                ➕ Create Your First Board
-                            </Button>
-                            <ImportButton onImport={handleImport} />
-                        </div>
-                    </div>
-                )}
-            </div>
+                </div>
+            )}
 
             {/* Create board modal */}
             <Modal
