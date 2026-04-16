@@ -7,14 +7,16 @@ import { BoardCard } from './BoardCard';
 import { CreateBoardForm } from './CreateBoardForm';
 import { Modal } from '@/components/common/Modal';
 import { Button } from '@/components/common/Button';
+import { ExportButton } from '@/components/UI/ExportButton';
+import { ImportButton } from '@/components/UI/ImportButton';
 
 /**
  * BoardList component displays all investigation boards
- * Handles create, edit, and delete operations
+ * Handles create, edit, delete, export, and import operations
  * Shows empty state when no boards exist
  */
 export function BoardList() {
-  const { boards, createBoard, updateBoard, deleteBoard } = useBoardState();
+  const { boards, createBoard, updateBoard, deleteBoard, importBoard } = useBoardState();
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editingBoard, setEditingBoard] = useState<Board | null>(null);
@@ -41,9 +43,15 @@ export function BoardList() {
     deleteBoard(boardId);
   };
 
+  const handleImport = (importedBoards: Board[]) => {
+    importedBoards.forEach((board) => {
+      importBoard(board);
+    });
+  };
+
   return (
     <div className="space-y-8">
-      {/* Header with create button */}
+      {/* Header with create button and export/import */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">
@@ -53,13 +61,17 @@ export function BoardList() {
             Organize your investigations with visual corkboards
           </p>
         </div>
-        <Button
-          variant="primary"
-          size="lg"
-          onClick={() => setIsCreateModalOpen(true)}
-        >
-          ➕ New Board
-        </Button>
+        <div className="flex gap-2">
+          <ExportButton boards={boards} fileName="investigation-boards" />
+          <ImportButton onImport={handleImport} />
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={() => setIsCreateModalOpen(true)}
+          >
+            ➕ New Board
+          </Button>
+        </div>
       </div>
 
       {/* Boards grid */}
@@ -84,13 +96,16 @@ export function BoardList() {
             Create your first investigation board to get started. Start with a title and description,
             then add notes and connections.
           </p>
-          <Button
-            variant="primary"
-            size="lg"
-            onClick={() => setIsCreateModalOpen(true)}
-          >
-            ➕ Create Your First Board
-          </Button>
+          <div className="flex gap-2">
+            <Button
+              variant="primary"
+              size="lg"
+              onClick={() => setIsCreateModalOpen(true)}
+            >
+              ➕ Create Your First Board
+            </Button>
+            <ImportButton onImport={handleImport} />
+          </div>
         </div>
       )}
 

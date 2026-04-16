@@ -1,21 +1,29 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useBoardState } from '@/lib/hooks/useBoardState';
-import { SimpleCanvas } from '@/components/Canvas/SimpleCanvas';
+import { BoardCanvas } from '@/components/Canvas/BoardCanvas';
+import { CreateNoteForm } from '@/components/Canvas/CreateNoteForm';
+import { NoteEditor } from '@/components/Canvas/NoteEditor';
 import { Button } from '@/components/common/Button';
+import { Modal } from '@/components/common/Modal';
+import { Note } from '@/lib/types';
 import Link from 'next/link';
 
 /**
- * Board detail page
- * Displays single board with notes and allows CRUD operations
+ * Board detail page with interactive canvas
+ * Displays single board with draggable notes and canvas controls
  * Route: /boards/[boardId]
  */
 export default function BoardPage() {
   const params = useParams();
   const boardId = Array.isArray(params.boardId) ? params.boardId[0] : params.boardId;
-  const { boards, setCurrentBoard, addNote, updateNote, deleteNote } = useBoardState();
+  const { boards, setCurrentBoard, addNote, updateNote, deleteNote, updateNotePosition, updateCanvasState } = useBoardState();
+
+  const [editingNote, setEditingNote] = useState<Note | null>(null);
+  const [isEditorOpen, setIsEditorOpen] = useState(false);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   const board = boards.find((b) => b.id === boardId);
 
@@ -46,35 +54,93 @@ export default function BoardPage() {
     );
   }
 
+  const handleEditNote = (note: Note) => {
+    setEditingNote(note);
+    setIsEditorOpen(true);
+  };
+
+  const handleSaveNote = (noteId: string, title: string, content: string) => {
+    updateNote(board.id, noteId, title, content);
+    setIsEditorOpen(false);
+    setEditingNote(null);
+  };
+
+  const handleCreateNote = (title: string, content: string) => {
+    addNote(board.id, title, content);
+    setIsCreateModalOpen(false);
+  };
+
+  const handleUpdateNotePosition = (noteId: string, x: number, y: number) => {
+    updateNotePosition(board.id, noteId, { x, y });
+  };
+
+  const handleUpdateCanvasState = (canvasState: any) => {
+    updateCanvasState(board.id, canvasState);
+  };
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      {/* Board header */}
-      <div className="mb-8">
-        <div className="flex items-start justify-between gap-4 mb-4">
-          <div>
+    <div className="flex flex-col h-screen bg-slate-50 dark:bg-slate-900">
+      {/* Header with board info */}
+      <div className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-6 py-4">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex-1">
             <Link href="/">
-              <Button variant="ghost" size="sm">
+              <Button variant="ghost" size="sm" className="mb-2">
                 ← Back to Boards
               </Button>
             </Link>
-            <h1 className="text-4xl font-bold text-slate-900 dark:text-slate-100 mt-4 mb-2">
+            <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100 mb-1">
               {board.title}
             </h1>
             {board.description && (
-              <p className="text-slate-600 dark:text-slate-400 text-lg">
+              <p className="text-slate-600 dark:text-slate-400">
                 {board.description}
               </p>
             )}
           </div>
+          <Button
+            variant="primary"
+            onClick={() => setIsCreateModalOpen(true)}
+          >
+            ➕ Add Note
+          </Button>
         </div>
       </div>
 
-      {/* Canvas with notes */}
-      <SimpleCanvas
-        notes={board.notes}
-        onAddNote={(title, content) => addNote(board.id, title, content)}
-        onUpdateNote={(noteId, title, content) => updateNote(board.id, noteId, title, content)}
-        onDeleteNote={(noteId) => deleteNote(board.id, noteId)}
+      {/* Canvas */}
+      <div className="flex-1 overflow-hidden p-4">
+        <BoardCanvas
+          notes={board.notes}
+          onUpdateNotePosition={handleUpdateNotePosition}
+          onUpdateCanvasState={handleUpdateCanvasState}
+          onEditNote={handleEditNote}
+          onDeleteNote={(noteId) => deleteNote(board.id, noteId)}
+          canvasState={board.canvasState}
+          boardId={board.id}
+        />
+      </div>
+
+      {/* Create note modal */}
+      <Modal
+        isOpen={isCreateModalOpen}
+        onClose={() => setIsCreateModalOpen(false)}
+        title="Create New Note"
+      >
+        <CreateNoteForm
+          onSubmit={handleCreateNote}
+          onCancel={() => setIsCreateModalOpen(false)}
+        />
+      </Modal>
+
+      {/* Edit note modal */}
+      <NoteEditor
+        note={editingNote}
+        isOpen={isEditorOpen}
+        onClose={() => {
+          setIsEditorOpen(false);
+          setEditingNote(null);
+        }}
+        onSave={handleSaveNote}
       />
     </div>
   );

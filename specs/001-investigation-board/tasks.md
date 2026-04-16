@@ -131,13 +131,13 @@
 
 ### Implementation for User Story 3
 
-- [ ] T047 [US3] Create BoardCanvas component with React Flow `components/Canvas/BoardCanvas.tsx` (handle nodes, edges, nodeMouseHandler)
-- [ ] T048 [US3] Convert Note positions to React Flow node format (map notes[] to nodes with position)
-- [ ] T049 [US3] Implement drag event handler for notes (onNodeDragStop updates note position in state)
-- [ ] T050 [US3] Implement smooth animation CSS for note movement (use Tailwind transition utilities or React Flow's built-in)
-- [ ] T051 [US3] Add UPDATE_NOTE_POSITION action to reducer (update position object, set updatedAt)
-- [ ] T052 [US3] Integrate canvas with board page `app/(boards)/[boardId]/page.tsx` (replace NoteList with BoardCanvas)
-- [ ] T053 [US3] Add debounce to position updates (batch position changes from drag, save to localStorage every 500ms)
+- [X] T047 [US3] Create BoardCanvas component with React Flow `components/Canvas/BoardCanvas.tsx` (handle nodes, edges, nodeMouseHandler)
+- [X] T048 [US3] Convert Note positions to React Flow node format (map notes[] to nodes with position)
+- [X] T049 [US3] Implement drag event handler for notes (onNodeDragStop updates note position in state)
+- [X] T050 [US3] Implement smooth animation CSS for note movement (use Tailwind transition utilities or React Flow's built-in)
+- [X] T051 [US3] Add UPDATE_NOTE_POSITION action to reducer (update position object, set updatedAt)
+- [X] T052 [US3] Integrate canvas with board page `app/(boards)/[boardId]/page.tsx` (replace NoteList with BoardCanvas)
+- [X] T053 [US3] Add debounce to position updates (batch position changes from drag, save to localStorage every 500ms)
 - [ ] T054 [US3] Verify position persistence (drag note, refresh page - position restored)
 - [ ] T055 [US3] Verify smooth animations (50-note board renders at 60fps without stutter)
 - [ ] T056 [US3] Add keyboard alternative to drag (arrow keys to move selected note when holding Space)
@@ -268,17 +268,17 @@
 
 ### Implementation for Export/Import
 
-- [ ] T101 [P] [US1] Create ExportButton component `components/UI/ExportButton.tsx` (dropdown: JSON, CSV options)
-- [ ] T102 [P] [US1] Create ImportButton component `components/UI/ImportButton.tsx` (file input, triggers import)
-- [ ] T103 [US1] Implement JSON export utility in `lib/utils.ts` (serialize board with all notes/connections to JSON)
-- [ ] T104 [US1] Implement CSV export utility in `lib/utils.ts` (export notes only: title, content, creation date, board name)
-- [ ] T105 [US1] Implement JSON import utility in `lib/utils.ts` (parse file, validate schema, generate new IDs, resolve references)
-- [ ] T106 [US1] Add download trigger for JSON export (use Blob and URL.createObjectURL)
-- [ ] T107 [US1] Add download trigger for CSV export (create CSV text, trigger download)
-- [ ] T108 [US1] Implement IMPORT_BOARD action in reducer (add imported board to boards array)
-- [ ] T109 [US1] Add error handling for import (file format validation, corrupt data detection, user-friendly messages)
-- [ ] T110 [US1] Add export buttons to board view header
-- [ ] T111 [US1] Add import button to home page
+- [X] T101 [P] [US1] Create ExportButton component `components/UI/ExportButton.tsx` (dropdown: JSON, CSV options)
+- [X] T102 [P] [US1] Create ImportButton component `components/UI/ImportButton.tsx` (file input, triggers import)
+- [X] T103 [US1] Implement JSON export utility in `lib/utils.ts` (serialize board with all notes/connections to JSON)
+- [X] T104 [US1] Implement CSV export utility in `lib/utils.ts` (export notes only: title, content, creation date, board name)
+- [X] T105 [US1] Implement JSON import utility in `lib/utils.ts` (parse file, validate schema, generate new IDs, resolve references)
+- [X] T106 [US1] Add download trigger for JSON export (use Blob and URL.createObjectURL)
+- [X] T107 [US1] Add download trigger for CSV export (create CSV text, trigger download)
+- [X] T108 [US1] Implement IMPORT_BOARD action in reducer (add imported board to boards array)
+- [X] T109 [US1] Add error handling for import (file format validation, corrupt data detection, user-friendly messages)
+- [X] T110 [US1] Add export buttons to board view header
+- [X] T111 [US1] Add import button to home page
 - [ ] T112 [US1] Verify export data completeness (all notes, connections, timestamps included)
 - [ ] T113 [US1] Verify import restores all data correctly (notes appear, positions correct, connections intact)
 - [ ] T114 [US1] Manual verification: Export board, import it, verify all data matches original
