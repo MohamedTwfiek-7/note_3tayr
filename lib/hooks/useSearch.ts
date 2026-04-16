@@ -10,16 +10,16 @@ import { Board, Note } from '../types';
 import { searchNotes } from '../utils';
 
 interface SearchResult {
-  note: Note;
-  board: Board;
+    note: Note;
+    board: Board;
 }
 
 interface UseSearchReturn {
-  query: string;
-  setQuery: (query: string) => void;
-  results: SearchResult[];
-  isSearching: boolean;
-  clearSearch: () => void;
+    query: string;
+    setQuery: (query: string) => void;
+    results: SearchResult[];
+    isSearching: boolean;
+    clearSearch: () => void;
 }
 
 /**
@@ -30,34 +30,34 @@ interface UseSearchReturn {
  * @returns Search state and controls
  */
 export function useSearch(boards: Board[]): UseSearchReturn {
-  const [query, setQuery] = useState('');
-  const [isSearching, setIsSearching] = useState(false);
+    const [query, setQuery] = useState('');
+    const [isSearching, setIsSearching] = useState(false);
 
-  // Memoize search results based on query and boards
-  const results = useMemo(() => {
-    if (!query.trim()) {
-      setIsSearching(false);
-      return [];
-    }
+    // Memoize search results based on query and boards
+    const results = useMemo(() => {
+        if (!query.trim()) {
+            setIsSearching(false);
+            return [];
+        }
 
-    setIsSearching(true);
-    const searchResults = searchNotes(boards, query);
-    setIsSearching(false);
+        setIsSearching(true);
+        const searchResults = searchNotes(boards, query);
+        setIsSearching(false);
 
-    return searchResults;
-  }, [query, boards]);
+        return searchResults;
+    }, [query, boards]);
 
-  const clearSearch = useCallback(() => {
-    setQuery('');
-  }, []);
+    const clearSearch = useCallback(() => {
+        setQuery('');
+    }, []);
 
-  return {
-    query,
-    setQuery,
-    results,
-    isSearching,
-    clearSearch,
-  };
+    return {
+        query,
+        setQuery,
+        results,
+        isSearching,
+        clearSearch,
+    };
 }
 
 /**
@@ -65,15 +65,15 @@ export function useSearch(boards: Board[]): UseSearchReturn {
  * Extends useSearch with additional filtering capabilities
  */
 interface AdvancedSearchOptions {
-  boardId?: string; // Limit search to specific board
-  includeContent?: boolean; // Search in content (default true)
-  includeTitles?: boolean; // Search in titles (default true)
-  sortBy?: 'relevance' | 'date'; // Sort strategy
+    boardId?: string; // Limit search to specific board
+    includeContent?: boolean; // Search in content (default true)
+    includeTitles?: boolean; // Search in titles (default true)
+    sortBy?: 'relevance' | 'date'; // Sort strategy
 }
 
 interface AdvancedSearchReturn extends UseSearchReturn {
-  totalResults: number;
-  boardsMatched: Set<string>;
+    totalResults: number;
+    boardsMatched: Set<string>;
 }
 
 /**
@@ -83,64 +83,64 @@ interface AdvancedSearchReturn extends UseSearchReturn {
  * @returns Extended search state with additional metadata
  */
 export function useAdvancedSearch(boards: Board[], options: AdvancedSearchOptions = {}): AdvancedSearchReturn {
-  const {
-    boardId,
-    includeContent = true,
-    includeTitles = true,
-    sortBy = 'relevance',
-  } = options;
+    const {
+        boardId,
+        includeContent = true,
+        includeTitles = true,
+        sortBy = 'relevance',
+    } = options;
 
-  const [query, setQuery] = useState('');
-  const [isSearching, setIsSearching] = useState(false);
+    const [query, setQuery] = useState('');
+    const [isSearching, setIsSearching] = useState(false);
 
-  const results = useMemo(() => {
-    if (!query.trim()) {
-      setIsSearching(false);
-      return [];
-    }
+    const results = useMemo(() => {
+        if (!query.trim()) {
+            setIsSearching(false);
+            return [];
+        }
 
-    setIsSearching(true);
+        setIsSearching(true);
 
-    let filteredBoards = boards;
-    if (boardId) {
-      filteredBoards = boards.filter((b) => b.id === boardId);
-    }
+        let filteredBoards = boards;
+        if (boardId) {
+            filteredBoards = boards.filter((b) => b.id === boardId);
+        }
 
-    let searchResults = searchNotes(filteredBoards, query).filter((result) => {
-      const matchesTitle = includeTitles && result.note.title.toLowerCase().includes(query.toLowerCase());
-      const matchesContent = includeContent && result.note.content.toLowerCase().includes(query.toLowerCase());
+        let searchResults = searchNotes(filteredBoards, query).filter((result) => {
+            const matchesTitle = includeTitles && result.note.title.toLowerCase().includes(query.toLowerCase());
+            const matchesContent = includeContent && result.note.content.toLowerCase().includes(query.toLowerCase());
 
-      return matchesTitle || matchesContent;
-    });
+            return matchesTitle || matchesContent;
+        });
 
-    // Sort results
-    if (sortBy === 'date') {
-      searchResults.sort((a, b) => 
-        new Date(b.note.createdAt).getTime() - new Date(a.note.createdAt).getTime()
-      );
-    }
+        // Sort results
+        if (sortBy === 'date') {
+            searchResults.sort((a, b) =>
+                new Date(b.note.createdAt).getTime() - new Date(a.note.createdAt).getTime()
+            );
+        }
 
-    setIsSearching(false);
-    return searchResults;
-  }, [query, boards, boardId, includeContent, includeTitles, sortBy]);
+        setIsSearching(false);
+        return searchResults;
+    }, [query, boards, boardId, includeContent, includeTitles, sortBy]);
 
-  const clearSearch = useCallback(() => {
-    setQuery('');
-  }, []);
+    const clearSearch = useCallback(() => {
+        setQuery('');
+    }, []);
 
-  const totalResults = results.length;
-  const boardsMatched = useMemo(
-    () => new Set(results.map((r) => r.board.id)),
-    [results]
-  );
+    const totalResults = results.length;
+    const boardsMatched = useMemo(
+        () => new Set(results.map((r) => r.board.id)),
+        [results]
+    );
 
-  return {
-    query,
-    setQuery,
-    results,
-    isSearching,
-    clearSearch,
-    totalResults,
-    boardsMatched,
-  };
+    return {
+        query,
+        setQuery,
+        results,
+        isSearching,
+        clearSearch,
+        totalResults,
+        boardsMatched,
+    };
 }

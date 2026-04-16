@@ -9,8 +9,8 @@
  * @property y - Vertical position in pixels
  */
 export interface Position {
-  x: number;
-  y: number;
+    x: number;
+    y: number;
 }
 
 /**
@@ -20,9 +20,9 @@ export interface Position {
  * @property panY - Vertical pan offset in pixels
  */
 export interface CanvasState {
-  zoom: number;
-  panX: number;
-  panY: number;
+    zoom: number;
+    panX: number;
+    panY: number;
 }
 
 /**
@@ -36,13 +36,13 @@ export interface CanvasState {
  * @property updatedAt - ISO 8601 last update timestamp
  */
 export interface Note {
-  id: string;
-  boardId: string;
-  title: string;
-  content: string;
-  position: Position;
-  createdAt: string; // ISO 8601
-  updatedAt: string; // ISO 8601
+    id: string;
+    boardId: string;
+    title: string;
+    content: string;
+    position: Position;
+    createdAt: string; // ISO 8601
+    updatedAt: string; // ISO 8601
 }
 
 /**
@@ -54,10 +54,10 @@ export interface Note {
  * @property createdAt - ISO 8601 timestamp
  */
 export interface Connection {
-  id: string;
-  sourceNoteId: string;
-  targetNoteId: string;
-  createdAt: string; // ISO 8601
+    id: string;
+    sourceNoteId: string;
+    targetNoteId: string;
+    createdAt: string; // ISO 8601
 }
 
 /**
@@ -72,14 +72,14 @@ export interface Connection {
  * @property updatedAt - ISO 8601 last update timestamp
  */
 export interface Board {
-  id: string;
-  title: string;
-  description: string;
-  notes: Note[];
-  connections: Connection[];
-  canvasState: CanvasState;
-  createdAt: string; // ISO 8601
-  updatedAt: string; // ISO 8601
+    id: string;
+    title: string;
+    description: string;
+    notes: Note[];
+    connections: Connection[];
+    canvasState: CanvasState;
+    createdAt: string; // ISO 8601
+    updatedAt: string; // ISO 8601
 }
 
 /**
@@ -87,7 +87,7 @@ export interface Board {
  * @property theme - Current theme ('light' or 'dark')
  */
 export interface UserPreference {
-  theme: 'light' | 'dark';
+    theme: 'light' | 'dark';
 }
 
 /**
@@ -100,11 +100,11 @@ export interface UserPreference {
  * @property lastSyncTime - ISO 8601 last save timestamp
  */
 export interface AppState {
-  appVersion: string;
-  boards: Board[];
-  currentBoardId?: string;
-  userPreference: UserPreference;
-  lastSyncTime: string; // ISO 8601
+    appVersion: string;
+    boards: Board[];
+    currentBoardId?: string;
+    userPreference: UserPreference;
+    lastSyncTime: string; // ISO 8601
 }
 
 /**
@@ -112,10 +112,10 @@ export interface AppState {
  * Converted from Note interface for React Flow library
  */
 export interface CanvasNode {
-  id: string;
-  data: { label: string; note: Note };
-  position: Position;
-  draggable: boolean;
+    id: string;
+    data: { label: string; note: Note };
+    position: Position;
+    draggable: boolean;
 }
 
 /**
@@ -123,11 +123,11 @@ export interface CanvasNode {
  * Converted from Connection interface for React Flow library
  */
 export interface CanvasEdge {
-  id: string;
-  source: string;
-  target: string;
-  style?: {
-    stroke?: string;
-    [key: string]: any;
-  };
+    id: string;
+    source: string;
+    target: string;
+    style?: {
+        stroke?: string;
+        [key: string]: any;
+    };
 }

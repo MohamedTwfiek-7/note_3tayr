@@ -16,13 +16,18 @@
 # next.js
 /.next/
 /out/
+/dist/
 
 # production
 /build
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
+*.tmp
+*.swp
+.idea/
 
 # debug
 npm-debug.log*

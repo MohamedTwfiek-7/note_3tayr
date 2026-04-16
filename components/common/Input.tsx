@@ -8,10 +8,10 @@
 import React, { InputHTMLAttributes, ReactNode } from 'react';
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
-  label?: string;
-  error?: string;
-  helperText?: string;
-  fullWidth?: boolean;
+    label?: string;
+    error?: string;
+    helperText?: string;
+    fullWidth?: boolean;
 }
 
 /**
@@ -23,21 +23,21 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
  * @param props - Standard HTML input attributes
  */
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, helperText, fullWidth = false, className, ...props }, ref) => {
-    const id = props.id || `input-${Math.random().toString(36).substr(2, 9)}`;
+    ({ label, error, helperText, fullWidth = false, className, ...props }, ref) => {
+        const id = props.id || `input-${Math.random().toString(36).substr(2, 9)}`;
 
-    return (
-      <div className={fullWidth ? 'w-full' : ''}>
-        {label && (
-          <label htmlFor={id} className="block text-sm font-medium text-slate-900 dark:text-slate-100 mb-2">
-            {label}
-            {props.required && <span className="text-red-500">*</span>}
-          </label>
-        )}
-        <input
-          ref={ref}
-          id={id}
-          className={`
+        return (
+            <div className={fullWidth ? 'w-full' : ''}>
+                {label && (
+                    <label htmlFor={id} className="block text-sm font-medium text-slate-900 dark:text-slate-100 mb-2">
+                        {label}
+                        {props.required && <span className="text-red-500">*</span>}
+                    </label>
+                )}
+                <input
+                    ref={ref}
+                    id={id}
+                    className={`
             w-full px-3 py-2 border border-slate-300 rounded-md
             text-slate-900 dark:text-slate-100
             bg-white dark:bg-slate-800
@@ -48,17 +48,17 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ${error ? 'border-red-500 focus:ring-red-500' : ''}
             ${className || ''}
           `}
-          {...props}
-        />
-        {error && (
-          <p className="mt-1 text-sm text-red-600 dark:text-red-400">{error}</p>
-        )}
-        {helperText && !error && (
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{helperText}</p>
-        )}
-      </div>
-    );
-  }
+                    {...props}
+                />
+                {error && (
+                    <p className="mt-1 text-sm text-red-600 dark:text-red-400">{error}</p>
+                )}
+                {helperText && !error && (
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{helperText}</p>
+                )}
+            </div>
+        );
+    }
 );
 
 Input.displayName = 'Input';

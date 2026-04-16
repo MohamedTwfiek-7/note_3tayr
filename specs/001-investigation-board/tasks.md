@@ -220,15 +220,15 @@
 
 - [ ] T058 [P] [US4] Create ConnectionLine component `components/Canvas/ConnectionLine.tsx` (render SVG line with animation)
 - [ ] T058b [P] [US4] Create connection UI menu/buttons for note card (right-click or button to open connection dialog)
-- [ ] T059 [US4] Convert connections to React Flow edges format (map connections[] to edges with red styling)
-- [ ] T060 [US4] Create connection creation logic in BoardCanvas (handle onConnect event, validate source/target)
-- [ ] T061 [US4] Implement ADD_CONNECTION action in reducer (validate no duplicate, generate UUID, set createdAt)
+- [X] T059 [US4] Convert connections to React Flow edges format (map connections[] to edges with red styling)
+- [X] T060 [US4] Create connection creation logic in BoardCanvas (handle onConnect event, validate source/target)
+- [X] T061 [US4] Implement ADD_CONNECTION action in reducer (validate no duplicate, generate UUID, set createdAt)
 - [ ] T062 [US4] Implement DELETE_CONNECTION action in reducer (remove from connections array)
 - [ ] T063 [US4] Add cross-board connection visualization (edge markers/indicators when connection target is different board)
 - [ ] T064 [US4] Add edge marker click handler (navigate to connected board on click)
-- [ ] T065 [US4] Add connection handlers to useBoardState hook (addConnection, deleteConnection)
-- [ ] T066 [US4] Prevent duplicate connections (check existing before adding)
-- [ ] T067 [US4] Prevent self-connections (validation: sourceNoteId ≠ targetNoteId)
+- [X] T065 [US4] Add connection handlers to useBoardState hook (addConnection, deleteConnection)
+- [X] T066 [US4] Prevent duplicate connections (check existing before adding)
+- [X] T067 [US4] Prevent self-connections (validation: sourceNoteId ≠ targetNoteId)
 - [ ] T068 [US4] Style connection lines red (#ef4444) with smooth animation
 - [ ] T069 [US4] Keyboard support for connections (Tab to note, Alt+C to open connection dialog, arrow keys to select target)
 - [ ] T070 [US4] Manual verification: Create 5 connections, drag connected notes - lines follow smoothly, delete works, refresh persists
@@ -279,8 +279,8 @@
 
 - [ ] T082 [US6] Create ThemeToggle component `components/UI/ThemeToggle.tsx` (switch button with sun/moon icons, keyboard accessible)
 - [ ] T083 [US6] Add theme toggle to header in `app/(boards)/layout.tsx`
-- [ ] T084 [US6] Verify useTheme hook applies/removes 'dark' class on document root
-- [ ] T085 [US6] Test Tailwind dark: classes apply correctly (dark:bg-slate-900, dark:text-slate-50, etc.)
+- [X] T084 [US6] Verify useTheme hook applies/removes 'dark' class on document root
+- [X] T085 [US6] Test Tailwind dark: classes apply correctly (dark:bg-slate-900, dark:text-slate-50, etc.)
 - [ ] T086 [US6] Verify theme applies to all components (notes, connections, background, text)
 - [ ] T087 [US6] Test color contrast in both themes (4.5:1 ratio for accessibility)
 - [ ] T088 [US6] Verify handwritten fonts render in both themes with proper visibility

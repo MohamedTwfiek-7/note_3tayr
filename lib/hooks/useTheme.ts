@@ -12,9 +12,9 @@ import { loadUserPreference, saveUserPreference } from '../storage';
 import { UserPreference } from '../types';
 
 interface UseThemeReturn {
-  theme: 'light' | 'dark';
-  toggleTheme: () => void;
-  setTheme: (theme: 'light' | 'dark') => void;
+    theme: 'light' | 'dark';
+    toggleTheme: () => void;
+    setTheme: (theme: 'light' | 'dark') => void;
 }
 
 /**
@@ -24,59 +24,59 @@ interface UseThemeReturn {
  * @returns Object with theme state and toggle function
  */
 export function useTheme(): UseThemeReturn {
-  const context = useContext(BoardContext);
-  const [theme, setThemeState] = useState<'light' | 'dark'>('light');
-  const [mounted, setMounted] = useState(false);
+    const context = useContext(BoardContext);
+    const [theme, setThemeState] = useState<'light' | 'dark'>('light');
+    const [mounted, setMounted] = useState(false);
 
-  // Load theme from localStorage on mount
-  useEffect(() => {
-    const preference = loadUserPreference();
-    setThemeState(preference.theme);
-    applyTheme(preference.theme);
-    setMounted(true);
-  }, []);
+    // Load theme from localStorage on mount
+    useEffect(() => {
+        const preference = loadUserPreference();
+        setThemeState(preference.theme);
+        applyTheme(preference.theme);
+        setMounted(true);
+    }, []);
 
-  // Apply theme to document
-  const applyTheme = useCallback((newTheme: 'light' | 'dark') => {
-    if (typeof document === 'undefined') return;
+    // Apply theme to document
+    const applyTheme = useCallback((newTheme: 'light' | 'dark') => {
+        if (typeof document === 'undefined') return;
 
-    if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+        if (newTheme === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // Also update meta theme-color for mobile browsers
+        const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+        if (metaThemeColor) {
+            metaThemeColor.setAttribute('content', newTheme === 'dark' ? '#1e293b' : '#ffffff');
+        }
+    }, []);
+
+    const setTheme = useCallback((newTheme: 'light' | 'dark') => {
+        setThemeState(newTheme);
+        applyTheme(newTheme);
+        const preference: UserPreference = { theme: newTheme };
+        saveUserPreference(preference);
+    }, [applyTheme]);
+
+    const toggleTheme = useCallback(() => {
+        const newTheme = theme === 'light' ? 'dark' : 'light';
+        setTheme(newTheme);
+    }, [theme, setTheme]);
+
+    // Return empty state during SSR to avoid hydration mismatch
+    if (!mounted) {
+        return {
+            theme: 'light',
+            toggleTheme: () => { },
+            setTheme: () => { },
+        };
     }
 
-    // Also update meta theme-color for mobile browsers
-    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-    if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', newTheme === 'dark' ? '#1e293b' : '#ffffff');
-    }
-  }, []);
-
-  const setTheme = useCallback((newTheme: 'light' | 'dark') => {
-    setThemeState(newTheme);
-    applyTheme(newTheme);
-    const preference: UserPreference = { theme: newTheme };
-    saveUserPreference(preference);
-  }, [applyTheme]);
-
-  const toggleTheme = useCallback(() => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-  }, [theme, setTheme]);
-
-  // Return empty state during SSR to avoid hydration mismatch
-  if (!mounted) {
     return {
-      theme: 'light',
-      toggleTheme: () => {},
-      setTheme: () => {},
+        theme,
+        toggleTheme,
+        setTheme,
     };
-  }
-
-  return {
-    theme,
-    toggleTheme,
-    setTheme,
-  };
 }

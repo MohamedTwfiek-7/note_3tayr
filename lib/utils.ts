@@ -11,11 +11,11 @@ import { format, parseISO } from 'date-fns';
  * @returns String UUID (e.g., "550e8400-e29b-41d4-a716-446655440000")
  */
 export function generateUUID(): string {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-    const r = (Math.random() * 16) | 0;
-    const v = c === 'x' ? r : (r & 0x3) | 0x8;
-    return v.toString(16);
-  });
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+        const r = (Math.random() * 16) | 0;
+        const v = c === 'x' ? r : (r & 0x3) | 0x8;
+        return v.toString(16);
+    });
 }
 
 /**
@@ -25,12 +25,12 @@ export function generateUUID(): string {
  * @returns Formatted date string
  */
 export function formatDate(isoString: string): string {
-  try {
-    return format(parseISO(isoString), 'MMM d, yyyy h:mm a');
-  } catch (error) {
-    console.error('Failed to format date:', error);
-    return isoString;
-  }
+    try {
+        return format(parseISO(isoString), 'MMM d, yyyy h:mm a');
+    } catch (error) {
+        console.error('Failed to format date:', error);
+        return isoString;
+    }
 }
 
 /**
@@ -40,12 +40,12 @@ export function formatDate(isoString: string): string {
  * @returns Formatted date string
  */
 export function formatDateShort(isoString: string): string {
-  try {
-    return format(parseISO(isoString), 'MMM d, yyyy');
-  } catch (error) {
-    console.error('Failed to format short date:', error);
-    return isoString;
-  }
+    try {
+        return format(parseISO(isoString), 'MMM d, yyyy');
+    } catch (error) {
+        console.error('Failed to format short date:', error);
+        return isoString;
+    }
 }
 
 /**
@@ -55,12 +55,12 @@ export function formatDateShort(isoString: string): string {
  * @returns Formatted time string
  */
 export function formatTime(isoString: string): string {
-  try {
-    return format(parseISO(isoString), 'h:mm a');
-  } catch (error) {
-    console.error('Failed to format time:', error);
-    return isoString;
-  }
+    try {
+        return format(parseISO(isoString), 'h:mm a');
+    } catch (error) {
+        console.error('Failed to format time:', error);
+        return isoString;
+    }
 }
 
 /**
@@ -70,12 +70,12 @@ export function formatTime(isoString: string): string {
  * @returns JSON string ready for file download
  */
 export function exportBoardAsJSON(board: Board): string {
-  const exportData = {
-    version: '1.0.0',
-    exportDate: new Date().toISOString(),
-    board,
-  };
-  return JSON.stringify(exportData, null, 2);
+    const exportData = {
+        version: '1.0.0',
+        exportDate: new Date().toISOString(),
+        board,
+    };
+    return JSON.stringify(exportData, null, 2);
 }
 
 /**
@@ -85,13 +85,13 @@ export function exportBoardAsJSON(board: Board): string {
  * @returns JSON string ready for file download
  */
 export function exportBoardsAsJSON(boards: Board[]): string {
-  const exportData = {
-    version: '1.0.0',
-    exportDate: new Date().toISOString(),
-    boardCount: boards.length,
-    boards,
-  };
-  return JSON.stringify(exportData, null, 2);
+    const exportData = {
+        version: '1.0.0',
+        exportDate: new Date().toISOString(),
+        boardCount: boards.length,
+        boards,
+    };
+    return JSON.stringify(exportData, null, 2);
 }
 
 /**
@@ -101,16 +101,16 @@ export function exportBoardsAsJSON(boards: Board[]): string {
  * @returns CSV string ready for file download
  */
 export function exportBoardAsCSV(board: Board): string {
-  const headers = ['Board Name', 'Note Title', 'Note Content', 'Created Date'];
-  const rows = board.notes.map((note) => [
-    board.title,
-    escapeCSV(note.title),
-    escapeCSV(note.content),
-    formatDate(note.createdAt),
-  ]);
+    const headers = ['Board Name', 'Note Title', 'Note Content', 'Created Date'];
+    const rows = board.notes.map((note) => [
+        board.title,
+        escapeCSV(note.title),
+        escapeCSV(note.content),
+        formatDate(note.createdAt),
+    ]);
 
-  const csvLines = [headers, ...rows].map((row) => row.join(','));
-  return csvLines.join('\n');
+    const csvLines = [headers, ...rows].map((row) => row.join(','));
+    return csvLines.join('\n');
 }
 
 /**
@@ -120,22 +120,22 @@ export function exportBoardAsCSV(board: Board): string {
  * @returns CSV string ready for file download
  */
 export function exportBoardsAsCSV(boards: Board[]): string {
-  const headers = ['Board Name', 'Note Title', 'Note Content', 'Created Date'];
-  const rows: string[][] = [];
+    const headers = ['Board Name', 'Note Title', 'Note Content', 'Created Date'];
+    const rows: string[][] = [];
 
-  boards.forEach((board) => {
-    board.notes.forEach((note) => {
-      rows.push([
-        board.title,
-        escapeCSV(note.title),
-        escapeCSV(note.content),
-        formatDate(note.createdAt),
-      ]);
+    boards.forEach((board) => {
+        board.notes.forEach((note) => {
+            rows.push([
+                board.title,
+                escapeCSV(note.title),
+                escapeCSV(note.content),
+                formatDate(note.createdAt),
+            ]);
+        });
     });
-  });
 
-  const csvLines = [headers, ...rows].map((row) => row.join(','));
-  return csvLines.join('\n');
+    const csvLines = [headers, ...rows].map((row) => row.join(','));
+    return csvLines.join('\n');
 }
 
 /**
@@ -145,62 +145,62 @@ export function exportBoardsAsCSV(boards: Board[]): string {
  * @returns Imported Board with new IDs or throws error
  */
 export function importBoardFromJSON(jsonContent: string): Board {
-  try {
-    const parsed = JSON.parse(jsonContent);
+    try {
+        const parsed = JSON.parse(jsonContent);
 
-    // Support both wrapped format (with version/exportDate) and raw board
-    const board = parsed.board || parsed;
+        // Support both wrapped format (with version/exportDate) and raw board
+        const board = parsed.board || parsed;
 
-    // Validate required fields
-    if (!board.title || typeof board.notes !== 'object') {
-      throw new Error('Invalid board format');
+        // Validate required fields
+        if (!board.title || typeof board.notes !== 'object') {
+            throw new Error('Invalid board format');
+        }
+
+        // Regenerate IDs to avoid collisions
+        const newBoardId = generateUUID();
+        const idMap = new Map<string, string>();
+
+        // Remap note IDs
+        const newNotes: Note[] = (board.notes || []).map((note: Note) => {
+            const newNoteId = generateUUID();
+            idMap.set(note.id, newNoteId);
+            return {
+                ...note,
+                id: newNoteId,
+                boardId: newBoardId,
+            };
+        });
+
+        // Remap connection IDs and note references
+        const newConnections: Connection[] = (board.connections || []).map((conn: Connection) => {
+            const newSourceId = idMap.get(conn.sourceNoteId);
+            const newTargetId = idMap.get(conn.targetNoteId);
+
+            if (!newSourceId || !newTargetId) {
+                return null; // Skip connections with missing note references
+            }
+
+            return {
+                ...conn,
+                id: generateUUID(),
+                sourceNoteId: newSourceId,
+                targetNoteId: newTargetId,
+            };
+        }).filter(Boolean) as Connection[];
+
+        return {
+            id: newBoardId,
+            title: board.title,
+            description: board.description || '',
+            notes: newNotes,
+            connections: newConnections,
+            canvasState: board.canvasState || { zoom: 1, panX: 0, panY: 0 },
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+        };
+    } catch (error) {
+        throw new Error(`Failed to import board: ${error instanceof Error ? error.message : String(error)}`);
     }
-
-    // Regenerate IDs to avoid collisions
-    const newBoardId = generateUUID();
-    const idMap = new Map<string, string>();
-
-    // Remap note IDs
-    const newNotes: Note[] = (board.notes || []).map((note: Note) => {
-      const newNoteId = generateUUID();
-      idMap.set(note.id, newNoteId);
-      return {
-        ...note,
-        id: newNoteId,
-        boardId: newBoardId,
-      };
-    });
-
-    // Remap connection IDs and note references
-    const newConnections: Connection[] = (board.connections || []).map((conn: Connection) => {
-      const newSourceId = idMap.get(conn.sourceNoteId);
-      const newTargetId = idMap.get(conn.targetNoteId);
-
-      if (!newSourceId || !newTargetId) {
-        return null; // Skip connections with missing note references
-      }
-
-      return {
-        ...conn,
-        id: generateUUID(),
-        sourceNoteId: newSourceId,
-        targetNoteId: newTargetId,
-      };
-    }).filter(Boolean) as Connection[];
-
-    return {
-      id: newBoardId,
-      title: board.title,
-      description: board.description || '',
-      notes: newNotes,
-      connections: newConnections,
-      canvasState: board.canvasState || { zoom: 1, panX: 0, panY: 0 },
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-  } catch (error) {
-    throw new Error(`Failed to import board: ${error instanceof Error ? error.message : String(error)}`);
-  }
 }
 
 /**
@@ -209,23 +209,23 @@ export function importBoardFromJSON(jsonContent: string): Board {
  * @returns Array of imported Boards with new IDs or throws error
  */
 export function importBoardsFromJSON(jsonContent: string): Board[] {
-  try {
-    const parsed = JSON.parse(jsonContent);
+    try {
+        const parsed = JSON.parse(jsonContent);
 
-    // Support array format or boards array in wrapper object
-    const boardsArray = Array.isArray(parsed) ? parsed : parsed.boards || [];
+        // Support array format or boards array in wrapper object
+        const boardsArray = Array.isArray(parsed) ? parsed : parsed.boards || [];
 
-    if (!Array.isArray(boardsArray)) {
-      throw new Error('Expected array of boards');
+        if (!Array.isArray(boardsArray)) {
+            throw new Error('Expected array of boards');
+        }
+
+        return boardsArray.map((board) => {
+            // Reuse single board import logic
+            return importBoardFromJSON(JSON.stringify(board));
+        });
+    } catch (error) {
+        throw new Error(`Failed to import boards: ${error instanceof Error ? error.message : String(error)}`);
     }
-
-    return boardsArray.map((board) => {
-      // Reuse single board import logic
-      return importBoardFromJSON(JSON.stringify(board));
-    });
-  } catch (error) {
-    throw new Error(`Failed to import boards: ${error instanceof Error ? error.message : String(error)}`);
-  }
 }
 
 /**
@@ -235,9 +235,9 @@ export function importBoardsFromJSON(jsonContent: string): Board[] {
  * @returns Escaped CSV field
  */
 function escapeCSV(field: string | null | undefined): string {
-  if (!field) return '""';
-  const escaped = String(field).replace(/"/g, '""');
-  return `"${escaped}"`;
+    if (!field) return '""';
+    const escaped = String(field).replace(/"/g, '""');
+    return `"${escaped}"`;
 }
 
 /**
@@ -248,26 +248,26 @@ function escapeCSV(field: string | null | undefined): string {
  * @returns Array of matched notes with board context
  */
 export function searchNotes(
-  boards: Board[],
-  query: string
+    boards: Board[],
+    query: string
 ): Array<{ note: Note; board: Board }> {
-  if (!query.trim()) return [];
+    if (!query.trim()) return [];
 
-  const lowerQuery = query.toLowerCase();
-  const results: Array<{ note: Note; board: Board }> = [];
+    const lowerQuery = query.toLowerCase();
+    const results: Array<{ note: Note; board: Board }> = [];
 
-  boards.forEach((board) => {
-    board.notes.forEach((note) => {
-      if (
-        note.title.toLowerCase().includes(lowerQuery) ||
-        note.content.toLowerCase().includes(lowerQuery)
-      ) {
-        results.push({ note, board });
-      }
+    boards.forEach((board) => {
+        board.notes.forEach((note) => {
+            if (
+                note.title.toLowerCase().includes(lowerQuery) ||
+                note.content.toLowerCase().includes(lowerQuery)
+            ) {
+                results.push({ note, board });
+            }
+        });
     });
-  });
 
-  return results;
+    return results;
 }
 
 /**
@@ -278,8 +278,8 @@ export function searchNotes(
  * @returns Truncated snippet with ellipsis if needed
  */
 export function getContentSnippet(content: string, maxLength: number = 100): string {
-  if (content.length <= maxLength) return content;
-  return content.substring(0, maxLength) + '...';
+    if (content.length <= maxLength) return content;
+    return content.substring(0, maxLength) + '...';
 }
 
 /**
@@ -290,7 +290,7 @@ export function getContentSnippet(content: string, maxLength: number = 100): str
  * @returns HTML string with <mark> tags around matches (basic, no XSS protection - use cautiously)
  */
 export function highlightSearchMatch(text: string, query: string): string {
-  if (!query) return text;
-  const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-  return text.replace(regex, '<mark>$1</mark>');
+    if (!query) return text;
+    const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    return text.replace(regex, '<mark>$1</mark>');
 }
