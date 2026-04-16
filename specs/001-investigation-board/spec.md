@@ -5,6 +5,16 @@
 **Status**: Draft  
 **Input**: User description: "Detective investigation corkboard application with draggable notes, visual connections, zooming, themes, and persistent storage"
 
+## Clarifications
+
+### Session 2026-04-16
+
+- Q: How should cross-board connections (FR-011) be visualized when viewing a board? → A: Display connection endpoints with visual indicators (e.g., highlighted edge markers) and allow clicking to navigate to the connected board.
+- Q: Should changes be auto-saved or require explicit save action? → A: Continuously auto-save changes to local storage immediately or after brief debounce (500ms); no explicit save button required.
+- Q: Should connections support semantic labels/types in MVP or defer? → A: MVP shows only unlabeled red lines; connection labels and relationship types are deferred to future enhancement.
+- Q: What level of keyboard accessibility should MVP support? → A: Full keyboard support with Tab navigation, arrow keys for movement, Enter/Space to interact, and Escape to cancel actions; WCAG AA compliance required.
+- Q: Should board export/backup functionality be in MVP or deferred? → A: Include in MVP: Users can export boards as JSON or CSV files for backup and data portability.
+
 ## User Scenarios & Manual Verification *(mandatory)*
 
 ### User Story 1 - Create and Organize Investigation Boards (Priority: P1)
@@ -135,8 +145,8 @@ Users want to search for notes by title or content to quickly find information a
 - **FR-008**: Users MUST be able to drag notes freely to any position on the canvas with smooth animations
 - **FR-009**: Notes MUST remain in their last positioned location when the board is closed and reopened
 - **FR-010**: Users MUST be able to create visual connections between any two notes within the same board
-- **FR-011**: Users MUST be able to create visual connections between notes across different boards
-- **FR-012**: Connections MUST be displayed as dynamic red string-like lines that update in real-time as connected notes move
+- **FR-011**: Users MUST be able to create visual connections between notes across different boards; cross-board connection endpoints MUST be visually indicated (e.g., highlighted edge markers) on the canvas, and clicking them MUST navigate to the connected board
+- **FR-012**: Connections MUST be displayed as dynamic red string-like lines that update in real-time as connected notes move; cross-board connections MUST show visual indicators at the canvas edge to indicate external board connections
 - **FR-013**: Users MUST be able to view and delete existing connections on a note
 - **FR-014**: Users MUST be able to zoom in and out on the board canvas using standard scroll/pinch gestures
 - **FR-015**: Users MUST be able to pan across the canvas by clicking and dragging the background
@@ -147,13 +157,20 @@ Users want to search for notes by title or content to quickly find information a
 - **FR-020**: The board and note titles MUST use handwritten-style fonts to enhance the detective aesthetic
 - **FR-021**: The application MUST support searching notes by title or content across all boards
 - **FR-022**: Search results MUST show matching notes with clear highlighting or filtering
-- **FR-023**: All user data (boards, notes, connections, positions, theme preference) MUST persist using local browser storage (MVP)
+- **FR-023**: All user data (boards, notes, connections, positions, theme preference) MUST persist using local browser storage (MVP); changes MUST be automatically saved to local storage immediately upon user action or after a brief debounce period (≤500ms) with no explicit save button required
+- **FR-024**: The application MUST support full keyboard navigation: Tab to navigate between interactive elements, arrow keys to move focus through lists/boards, Enter/Space to activate elements, Escape to cancel or close modals/dialogs
+- **FR-025**: All interactive elements (buttons, form inputs, note cards, board links) MUST be keyboard-accessible and include visible focus indicators to meet WCAG AA standards
+- **FR-026**: Canvas interactions (zoom with keyboard shortcuts like +/- or Ctrl+scroll, pan with arrow keys while holding spacebar) MUST be supported as keyboard alternatives to mouse/touch
+- **FR-027**: Users MUST be able to export an individual board (including all notes and connections) as a JSON file for backup and data portability
+- **FR-028**: Users MUST be able to export an individual board as a CSV file with notes and basic metadata (note titles, content, creation dates, connection count)
+- **FR-029**: Users MUST be able to import a previously exported JSON board file to restore board data and connections
+- **FR-030**: Export files MUST include all board data (title, description, all notes with positions, all connections, creation dates) in a portable, human-readable format
 
 ### Key Entities
 
 - **Board**: Represents an investigation board; contains title, description, creation date, notes collection, connections collection, and zoom/pan state
 - **Note**: Represents an individual note/sticky card; contains title (string), content (string), creation date (timestamp), position on canvas (x, y coordinates), and board reference
-- **Connection**: Represents a relationship between two notes; contains source note reference, target note reference, color (red), and optional label
+- **Connection**: Represents a relationship between two notes; contains source note reference, target note reference, and color (red). Note: Connection labels and relationship types are deferred to a future enhancement; MVP does not include labeled connections.
 - **UserPreference**: Stores user settings; contains selected theme (light/dark) and other UI preferences
 
 ## Success Criteria *(mandatory)*
@@ -167,9 +184,12 @@ Users want to search for notes by title or content to quickly find information a
 - **SC-005**: Zoom and pan interactions feel responsive with <100ms delay between user input and visual feedback
 - **SC-006**: Theme toggle switches visual appearance within <200ms
 - **SC-007**: Search across 100 notes completes and displays results within <1 second
-- **SC-008**: All user data persists correctly: reopening the browser shows boards, notes, positions, connections, and theme exactly as left
+- **SC-008**: All user data persists correctly: reopening the browser shows boards, notes, positions, connections, and theme exactly as left; auto-save completes within 500ms of user action without visible lag or save indicators
 - **SC-009**: The application is usable on mobile, tablet, and desktop with responsive layout adjusting to each screen size
-- **SC-010**: Users report the interface feels intuitive and the detective aesthetic enhances the investigation experience (subjective user feedback)
+- **SC-010**: All interactive elements are keyboard-accessible with visible focus indicators; users can complete primary workflows (create board, add note, navigate, create connection) using only keyboard
+- **SC-011**: Board export (JSON or CSV) completes within <2 seconds for a board with 50 notes and connections
+- **SC-012**: Board import from JSON file correctly restores all data (notes, positions, connections, board metadata) within <1 second
+- **SC-013**: Users report the interface feels intuitive and the detective aesthetic enhances the investigation experience (subjective user feedback)
 
 ## Assumptions
 
@@ -177,8 +197,11 @@ Users want to search for notes by title or content to quickly find information a
 - **User Device Capability**: Users have devices capable of running a web application with reasonable performance (not requiring 3D acceleration for MVP)
 - **Local Storage Capacity**: MVP uses browser local storage which typically offers 5-10MB per domain; this is sufficient for MVP with moderate usage (~1000 notes)
 - **Color Accessibility**: Dark and light themes are designed to meet WCAG AA color contrast standards for readability
+- **Keyboard Accessibility**: The MVP includes full keyboard navigation support (Tab, arrow keys, Enter/Space, Escape) and must meet WCAG AA accessibility standards for keyboard-only users
+- **Data Export**: MVP includes board export/import functionality; users can export boards as JSON (with full data) or CSV (simplified format) for backup and data portability; import supports JSON files only
 - **Handwritten Fonts**: Handwritten-style fonts are sourced from Google Fonts or similar CDN; network connectivity is assumed for font loading
 - **Single User**: MVP is single-user; real-time collaboration is deferred as an optional enhancement (no server-side data sync needed)
+- **Connection Labels**: MVP connections are unlabeled (red lines only); semantic labels and relationship types (e.g., "knows", "suspects") are deferred to a future enhancement
 - **Data Privacy**: All data remains on the user's device; no data is transmitted to external servers (MVP)
 - **Initial Data State**: Users start with an empty application; they must create their first board before using any features
 - **Connection Limit**: No enforced limit on the number of connections per note; performance may degrade with extremely high numbers (>100 connections per note)
@@ -186,10 +209,10 @@ Users want to search for notes by title or content to quickly find information a
 
 ## Edge Cases
 
-- What happens when a user creates a connection to a note on the same board repeatedly (duplicate connections)? The system SHOULD prevent duplicate connections but allow multiple connections to the same target note (e.g., Person A can be connected to Person B with labels like "knows" and "suspects").
+- What happens when a user creates a connection to a note on the same board repeatedly (duplicate connections)? The system SHOULD prevent duplicate connections; only one connection may exist between any pair of notes.
 - What happens when a user deletes a board while viewing another board's connection to it? All connections to/from the deleted board are automatically removed.
 - What happens when a user drag-drops a note outside the visible canvas boundary? The note should remain accessible by panning or zooming out; no hard boundaries are enforced.
 - What happens when a user enables dark mode while viewing a board with specific note colors (if color-coding is added later)? Colors are adjusted to maintain contrast and visual distinctiveness in dark mode.
-- What happens when local storage is full? The application should warn the user and suggest exporting or archiving boards.
+- What happens when local storage is full? The application should warn the user that local storage capacity is exceeded and suggest exporting boards or deleting boards to free up space.
 - What happens when a user has 1000+ notes across multiple boards? The search and rendering should remain performant; if not, pagination or virtual scrolling may be needed (defer if performance is acceptable).
 
