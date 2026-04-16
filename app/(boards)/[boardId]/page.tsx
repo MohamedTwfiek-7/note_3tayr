@@ -8,7 +8,7 @@ import { CreateNoteForm } from '@/components/Canvas/CreateNoteForm';
 import { NoteEditor } from '@/components/Canvas/NoteEditor';
 import { Button } from '@/components/common/Button';
 import { Modal } from '@/components/common/Modal';
-import { Note } from '@/lib/types';
+import { CanvasState, Note } from '@/lib/types';
 import Link from 'next/link';
 
 // Allow any boardId parameter
@@ -18,12 +18,23 @@ export const dynamic = 'force-dynamic';
 /**
  * Board detail page with interactive canvas
  * Displays single board with draggable notes and canvas controls
- * Route: /boards/[boardId]
+ * Route: /[boardId]
  */
 export default function BoardPage() {
     const params = useParams();
     const boardId = Array.isArray(params.boardId) ? params.boardId[0] : params.boardId;
-    const { boards, state, setCurrentBoard, addNote, updateNote, deleteNote, updateNotePosition, updateCanvasState } = useBoardState();
+    const {
+        boards,
+        state,
+        setCurrentBoard,
+        addNote,
+        updateNote,
+        deleteNote,
+        updateNotePosition,
+        updateCanvasState,
+        addConnection,
+        deleteConnection,
+    } = useBoardState();
 
     const [editingNote, setEditingNote] = useState<Note | null>(null);
     const [isEditorOpen, setIsEditorOpen] = useState(false);
@@ -104,8 +115,16 @@ export default function BoardPage() {
         updateNotePosition(board.id, noteId, { x, y });
     };
 
-    const handleUpdateCanvasState = (canvasState: any) => {
+    const handleUpdateCanvasState = (canvasState: CanvasState) => {
         updateCanvasState(board.id, canvasState);
+    };
+
+    const handleAddConnection = (sourceNoteId: string, targetNoteId: string) => {
+        addConnection(board.id, sourceNoteId, targetNoteId);
+    };
+
+    const handleDeleteConnection = (connectionId: string) => {
+        deleteConnection(board.id, connectionId);
     };
 
     return (
@@ -141,8 +160,11 @@ export default function BoardPage() {
             <div className="flex-1 overflow-hidden p-4">
                 <BoardCanvas
                     notes={board.notes}
+                    connections={board.connections}
                     onUpdateNotePosition={handleUpdateNotePosition}
                     onUpdateCanvasState={handleUpdateCanvasState}
+                    onAddConnection={handleAddConnection}
+                    onDeleteConnection={handleDeleteConnection}
                     onEditNote={handleEditNote}
                     onDeleteNote={(noteId) => deleteNote(board.id, noteId)}
                     canvasState={board.canvasState}
