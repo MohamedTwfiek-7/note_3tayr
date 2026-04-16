@@ -17,11 +17,11 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Language/Version**: Next.js 16.2.2, React 19.2.4, TypeScript 5  
+**Primary Dependencies**: Tailwind CSS 4 (required), other dependencies MUST justify inclusion per Minimal Dependencies principle  
+**Storage**: [if applicable, e.g., Local state, API backend, database or N/A]  
+**QA Method**: Manual testing and code review only (NO unit, integration, or e2e tests per constitution)  
+**Target Platform**: Web (responsive design from mobile to desktop per constitution)
 **Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
 **Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
 **Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
@@ -31,7 +31,18 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+**Principle Compliance**:
+- [ ] Clean Code: Code uses descriptive naming and ESLint compliance verified
+- [ ] Simple UX: Feature minimizes UI complexity; justified rationale for each UI element
+- [ ] Responsive Design: Feature spans mobile/tablet/desktop with Tailwind responsive utilities
+- [ ] Minimal Dependencies: All new packages justified; no lightweight duplicates added
+- [ ] NO TESTING: Zero test files created; manual verification process documented
+
+**Technology Stack**:
+- [ ] Using Next.js 16.2.2, React 19.2.4, Tailwind CSS 4 (or NEEDS CLARIFICATION)
+- [ ] All dependencies listed in package.json match current versions
+
+**Flag any violations**: Complexity/deviations documented in Complexity Tracking section below.
 
 ## Project Structure
 

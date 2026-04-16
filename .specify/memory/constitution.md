@@ -1,50 +1,99 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- 
+SYNC IMPACT REPORT
+==================
+Version: 1.0.0 (initial ratification)
+Date: 2026-04-16
+
+CHANGES:
+- 4 Core Principles established: Clean Code, Simple UX, Responsive Design, Minimal Dependencies
+- NO TESTING mandate supersedes all guidance (unit, integration, e2e tests prohibited)
+- Technology Stack: Next.js 16.2.2, React 19.2.4, Tailwind CSS 4
+- Governance structure established with no-testing enforcement
+
+TEMPLATES UPDATED:
+✅ plan-template.md - Updated Constitution Check section
+✅ spec-template.md - Updated Constitution Check section  
+✅ tasks-template.md - Removed testing task examples, added no-testing note
+-->
+
+# Note Spec Constitution
+
+Project Constitution for note_3tayr: A Next.js + React + Tailwind web application.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Clean Code
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Code MUST prioritize readability and maintainability. Use descriptive naming, keep functions focused and small, 
+maintain consistent formatting per ESLint rules, and avoid unnecessary complexity. Refactor regularly to remove 
+duplication and improve clarity. Code reviews MUST verify adherence to cleanliness standards before merge.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: Clean code reduces bugs, accelerates feature development, and ensures long-term project health.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Simple UX
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+Every interface MUST prioritize user simplicity over feature richness. Minimize cognitive load through clear 
+hierarchy, consistent patterns, and intuitive navigation. Remove unnecessary UI elements and options. When in doubt, 
+remove it rather than add it. Designs MUST pass accessibility checks (WCAG AA minimum).
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Simple UX increases adoption, reduces support burden, and creates delightful user experiences.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Responsive Design
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+All UI components and layouts MUST work flawlessly across mobile, tablet, and desktop viewports. Use Tailwind's 
+responsive utility classes (`sm:`, `md:`, `lg:`, `xl:`, `2xl:`) to define breakpoints. Every page MUST be tested 
+manually on representative devices before release. Mobile-first approach REQUIRED.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale**: Responsive design ensures feature parity across devices and maximizes addressable user base.
+
+### IV. Minimal Dependencies
+
+Every new dependency MUST justify its inclusion via reduced code complexity or essential functionality. Prefer 
+built-in language features and framework capabilities before adding packages. Avoid dependencies with large 
+footprints, excessive sub-dependencies, or poor maintenance. Regularly audit and remove unused packages.
+
+**Rationale**: Fewer dependencies reduce bundle size, attack surface, and maintenance burden.
+
+## Technology Stack
+
+- **Framework**: Next.js 16.2.2 (required)
+- **UI Library**: React 19.2.4 (required)
+- **Styling**: Tailwind CSS 4 (required)
+- **Build Tools**: ESLint 9 for code quality
+- **Language**: TypeScript 5 (strongly recommended)
+
+All versions MUST match those specified in `package.json`. No deviations without explicit constitutional amendment.
+
+## Testing & Quality Assurance
+
+**NO TESTING. Period.**
+
+This project uses ZERO unit tests, ZERO integration tests, ZERO end-to-end tests. This mandate supersedes any 
+other guidance, template, or suggestion. Manual testing and code review MUST substitute for automated test coverage.
+
+Quality assurance relies on:
+- ESLint static analysis and code formatting
+- TypeScript type safety and compilation checks
+- Code review process (peer verification)
+- Manual user testing before release
+- Responsive design verification across devices
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**Constitutional Authority**: This constitution supersedes all templates, guidance files, and prior practices.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Process**: 
+1. All proposed amendments MUST be documented with rationale.
+2. Version number MUST increment following semantic versioning (MAJOR.MINOR.PATCH).
+3. All dependent templates (plan, spec, tasks) MUST be verified for alignment after amendment.
+4. Git commits MUST reference constitutional version in message.
+
+**Compliance Verification**:
+- Code review process verifies adherence to Clean Code, Responsive Design, and Minimal Dependencies principles.
+- UX review verifies Simple UX principle adherence.
+- No-Testing mandate is non-negotiable and overrides all other considerations.
+- ESLint configuration enforces code standards; failures MUST be resolved before merge.
+
+**Runtime Guidance**: For day-to-day development decisions, refer to the .specify/templates and CLAUDE.md.
+
+**Version**: 1.0.0 | **Ratified**: 2026-04-16 | **Last Amended**: 2026-04-16
