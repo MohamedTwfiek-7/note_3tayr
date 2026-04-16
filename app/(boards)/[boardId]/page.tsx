@@ -11,6 +11,9 @@ import { Modal } from '@/components/common/Modal';
 import { Note } from '@/lib/types';
 import Link from 'next/link';
 
+// Allow any boardId parameter
+export const dynamicParams = true;
+
 /**
  * Board detail page with interactive canvas
  * Displays single board with draggable notes and canvas controls
