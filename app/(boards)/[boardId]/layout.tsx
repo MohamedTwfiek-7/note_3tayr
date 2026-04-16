@@ -2,7 +2,8 @@
 
 import React, { ReactNode } from 'react';
 
-export const dynamicParams = true; // Allow any dynamic segment
+export const dynamicParams = true;
+export const dynamic = 'force-dynamic';
 
 interface BoardDetailLayoutProps {
     children: ReactNode;

@@ -13,6 +13,7 @@ import Link from 'next/link';
 
 // Allow any boardId parameter
 export const dynamicParams = true;
+export const dynamic = 'force-dynamic';
 
 /**
  * Board detail page with interactive canvas
